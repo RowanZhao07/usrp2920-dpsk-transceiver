@@ -6,7 +6,7 @@ validateattributes(PreviewOnly,{'logical','numeric'},{'scalar','binary'});
 PreviewOnly=logical(PreviewOnly);
 root=fileparts(mfilename('fullpath'));
 
-%% 实验参数：与接收方及实验室分配保持一致
+%% 实验参数：收发双方统一使用 1 GHz 中心频率
 cfg=lab_settings();
 SYS.USRPMasterClockRate=cfg.masterClockHz;
 SYS.USRPCenterFrequency=cfg.centerHz;

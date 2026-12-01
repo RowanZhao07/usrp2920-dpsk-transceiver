@@ -2,7 +2,7 @@ function cfg = lab_settings()
 % 两台电脑使用相同的中心频率与信息序列，各自连接本地 USRP。
 root = fileparts(mfilename('fullpath'));
 cfg.referenceFile = fullfile(root, 'SendBit.mat'); % 或 TeamCheck_1130.mat
-cfg.centerHz = 1e9;          % 使用实验室分配给本组的频点
+cfg.centerHz = 1e9;          % Hz，本场实验所有收发设备统一使用 1 GHz
 cfg.Fs = 200e3;              % 基带采样率，Hz
 cfg.Rs = 10e3;               % 码元速率，Baud
 cfg.masterClockHz = 100e6;

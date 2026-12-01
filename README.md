@@ -1,4 +1,4 @@
-# HUST EIC 通信原理上机实验 · USRP-2920 DPSK 收发
+# USRP-2920 DPSK Transceiver
 
 华中科技大学电子信息与通信学院（HUST EIC）通信原理上机实验的 MATLAB 硬件收发程序。两台计算机各连接一台 NI USRP-2920，发送端循环发射 1000 位已知信息，接收端在连续采样中寻找帧头、恢复信息并逐位统计误码。
 
@@ -8,7 +8,7 @@
 
 1. 在 GitHub 点击 **Code → Download ZIP** 并解压，或克隆本仓库。在 MATLAB 将“当前文件夹”切到能看到 `run_rx.m` 的目录。本项目用 MATLAB R2025a 验证。
 2. 在 MATLAB 的“附加功能”中安装 **Communications Toolbox**、**Signal Processing Toolbox**、**DSP System Toolbox** 及 **Communications Toolbox Support Package for USRP Radio**。接上电源、千兆以太网和天线。电脑有线网卡与所连 USRP 使用同一子网中的不同地址；可在 MATLAB 命令窗口输入 `findsdru`，确认本机设备显示 `Success`。[MathWorks 安装与设备发现文档](https://www.mathworks.com/help/comm/usrpradio.html)
-3. 双方打开 `lab_settings.m`，填写实验室分配的同一中心频率，选择相同的信息文件。设备 IP 填本机网线所接的 USRP；每端只有一台可发现设备时可留空。发射天线接 **RX1/TX1**；接收天线默认接 **RX2**，接在 **RX1/TX1** 时把 `cfg.rxPort` 改为 `'TX/RX'`。
+3. 双方打开 `lab_settings.m`，保留默认中心频率 **1 GHz**（本场实验所有组统一使用），并选择相同的信息文件。设备 IP 填本机网线所接的 USRP；每端只有一台可发现设备时可留空。发射天线接 **RX1/TX1**；接收天线默认接 **RX2**，接在 **RX1/TX1** 时把 `cfg.rxPort` 改为 `'TX/RX'`。
 4. 可先打开 **`run_loopback.m`**，点击编辑器的 **运行**。它在本机产生含时延和 1100 Hz 频偏的测试波形，预期显示 `误码 0/1000`。这一步可以在连接 USRP 前完成。
 5. **发送方**打开 **`run_tx.m`** 并点击 **运行**。看到命令窗口“发送进度：1/100帧”后通知队友。**接收方**随即打开 **`run_rx.m`** 并点击 **运行**。接收端每处理完一个采样块就显示误码数、BER、前导相关值和估计频偏。完成后 MATLAB 工作区分别保留 `txResult` 或 `rxResult`。
 
@@ -16,7 +16,7 @@
 
 | 参数 | 发送端 | 接收端 |
 | --- | --- | --- |
-| 默认中心频率 | 1 GHz | 1 GHz |
+| 中心频率（全场统一） | 1 GHz | 1 GHz |
 | 基带采样率、码元速率 | 200 kHz、10 kBaud | 同发送端，每码元 20 点 |
 | 主时钟 | 100 MHz，插值 500 | 100 MHz，抽取 500 |
 | 默认射频增益 | 30 dB | 30 dB |
